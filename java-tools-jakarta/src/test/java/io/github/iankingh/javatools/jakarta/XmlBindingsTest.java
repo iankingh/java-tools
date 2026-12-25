@@ -26,9 +26,9 @@ class XmlBindingsTest {
     void rejectsDocumentTypesAndInvalidArguments() {
         String externalEntity =
                 """
-        <!DOCTYPE person [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>
-        <person><name>&xxe;</name></person>
-        """;
+                <!DOCTYPE person [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>
+                <person><name>&xxe;</name></person>
+                """;
 
         assertThrows(JAXBException.class, () -> XmlBindings.fromXml(externalEntity, Person.class));
         assertThrows(NullPointerException.class, () -> XmlBindings.fromXml(null, Person.class));
