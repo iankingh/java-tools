@@ -23,16 +23,14 @@ public final class JsonValues {
         if (node instanceof ObjectNode object) {
             List<String> removals = new ArrayList<>();
             object.properties()
-                    .forEach(
-                            entry -> {
-                                JsonNode value = entry.getValue();
-                                if (value.isNull()
-                                        || (value.isTextual() && value.textValue().isEmpty())) {
-                                    removals.add(entry.getKey());
-                                } else {
-                                    prune(value);
-                                }
-                            });
+                    .forEach(entry -> {
+                        JsonNode value = entry.getValue();
+                        if (value.isNull() || (value.isTextual() && value.textValue().isEmpty())) {
+                            removals.add(entry.getKey());
+                        } else {
+                            prune(value);
+                        }
+                    });
             object.remove(removals);
         } else if (node instanceof ArrayNode array) {
             for (JsonNode value : array) {

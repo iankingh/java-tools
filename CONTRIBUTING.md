@@ -23,3 +23,12 @@ Redis integration test 需要 Docker：
 - `com.ian.tools.*` deprecated wrapper 已於 2.0 移除；新功能一律使用 `io.github.iankingh.javatools.*`。
 
 送出 PR 前執行 `./gradlew check`。格式問題可用 `./gradlew spotlessApply` 修正。
+
+### Dependency review
+
+Pull requests must pass the dependency review workflow at the moderate severity threshold.
+If GitHub reports that dependency review is unsupported, a repository administrator
+should enable **Dependency graph** under **Settings → Advanced Security** and rerun
+the failed jobs. A green Gradle build alone does not verify dependency changes.
+For Spotless upgrades run `./gradlew spotlessApply spotlessCheck` and inspect the
+formatting diff before committing.

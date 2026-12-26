@@ -14,16 +14,16 @@ class JsonValuesTest {
         var input =
                 objectMapper.readTree(
                         """
-            {"name":"","nested":{"remove":null,"keep":"value"},"items":[{"remove":""}]}
-            """);
+                        {"name":"","nested":{"remove":null,"keep":"value"},"items":[{"remove":""}]}
+                        """);
 
         var result = JsonValues.withoutNullsAndEmptyStrings(input);
 
         assertEquals(
                 objectMapper.readTree(
                         """
-            {"nested":{"keep":"value"},"items":[{}]}
-            """),
+                        {"nested":{"keep":"value"},"items":[{}]}
+                        """),
                 result);
         assertEquals("", input.get("name").textValue());
     }

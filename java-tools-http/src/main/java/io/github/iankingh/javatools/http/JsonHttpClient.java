@@ -75,14 +75,13 @@ public final class JsonHttpClient {
         Objects.requireNonNull(values, "values");
         String body =
                 values.entrySet().stream()
-                        .map(
-                                entry ->
-                                        encode(
-                                                        Objects.requireNonNull(
-                                                                entry.getKey(),
-                                                                "Form keys must not be null"))
-                                                + "="
-                                                + encode(Objects.toString(entry.getValue(), "")))
+                        .map(entry ->
+                                encode(
+                                                Objects.requireNonNull(
+                                                        entry.getKey(),
+                                                        "Form keys must not be null"))
+                                        + "="
+                                        + encode(Objects.toString(entry.getValue(), "")))
                         .collect(Collectors.joining("&"));
         HttpRequest request =
                 HttpRequest.newBuilder(requireHttpUri(uri))
