@@ -1,5 +1,5 @@
 dependencies {
 	api "jakarta.jms:jakarta.jms-api:${rootProject.ext.jmsVersion}"
-	api 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.5'
+	api 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.6'
 	runtimeOnly "org.glassfish.jaxb:jaxb-runtime:${rootProject.ext.jaxbVersion}"
 }
